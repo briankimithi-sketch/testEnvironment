@@ -2,6 +2,8 @@ package com.codewithmosh.store.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -14,20 +16,20 @@ import java.util.Set;
 @NoArgsConstructor
 @Builder
 @Entity
+@SpringBootApplication
 @Table(name = "users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
     private Long id;
 
-    @Column(name = "name")
+    @Column(nullable = false)
     private String name;
 
-    @Column(name = "email")
+    @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(name = "password")
+    @Column(nullable = false)
     private String password;
 
     @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, orphanRemoval = true)
@@ -36,15 +38,15 @@ public class User {
 
     public void addAddress(Address address) {
         addresses.add(address);
-        address.setUser(this);
+        address.;
     }
 
     public void removeAddress(Address address) {
         addresses.remove(address);
-        address.setUser(null);
+        address.setUser(this);
     }
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.REMOVE)
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private Profile profile;
 
     @ManyToMany
